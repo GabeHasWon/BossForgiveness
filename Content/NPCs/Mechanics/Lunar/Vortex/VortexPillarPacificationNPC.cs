@@ -56,8 +56,6 @@ internal class VortexPillarPacificationNPC : GlobalNPC, ICustomBarNPC
                 SetVortoid(npc);
         }
 
-        return true;
-
         foreach (NPC np in Main.ActiveNPCs)
         {
             if (np.type is NPCID.VortexHornet or NPCID.VortexHornetQueen or NPCID.VortexLarva or NPCID.VortexRifleman or NPCID.VortexSoldier && npc.life < npc.lifeMax)
@@ -232,6 +230,6 @@ internal class VortexPillarPacificationNPC : GlobalNPC, ICustomBarNPC
         NPC vort = Main.npc[_vortoid];
         barProgress = vort.life;
         barMax = vort.lifeMax;
-        return _invalid;
+        return !_invalid;
     }
 }

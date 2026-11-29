@@ -1,4 +1,5 @@
-﻿using BossForgiveness.Content.NPCs.Mechanics;
+﻿using BossForgiveness.Content.NPCs;
+using BossForgiveness.Content.NPCs.Mechanics;
 using BossForgiveness.Content.NPCs.Vanilla;
 using BossForgiveness.Content.Systems.Syncing;
 using Microsoft.Xna.Framework;
@@ -129,7 +130,7 @@ internal class GolemTaser : ModItem
                         if (Main.netMode == NetmodeID.MultiplayerClient)
                             new SyncNPCTransformModule(i, ModContent.NPCType<GolemHeadPacified>()).Send(-1, -1, false);
                         else
-                            npc.Transform(ModContent.NPCType<GolemHeadPacified>());
+                            npc.Pacify<GolemHeadPacified>();
                     }
                 }
             }

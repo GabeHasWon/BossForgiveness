@@ -54,7 +54,8 @@ public class GolemPacificationNPC : GlobalNPC, ICustomBarNPC
                 if (Main.netMode != NetmodeID.Server)
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
 
-                npc.Pacify<GolemHeadPacified>();
+                npc.active = false;
+                npc.netUpdate = true;
 
                 for (int i = 0; i < 80; ++i)
                     SpawnGoldFlames(npc);

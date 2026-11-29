@@ -64,18 +64,6 @@ public class SpiritLeech : ModNPC
 
                 int parent = NPC.whoAmI;
 
-                for (int i = 0; i < Max; ++i)
-                {
-                    int segmentType = i == Max - 1 ? 2 : 1;
-                    parent = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, Type, NPC.whoAmI, segmentType, parent);
-                    Main.npc[parent].realLife = NPC.whoAmI;
-                    Main.npc[parent].knockBackResist = 0f;
-                    var spiritLeech = Main.npc[parent].ModNPC as SpiritLeech;
-                    spiritLeech.isSpirit = isSpirit;
-                }
-
-                Initialized = true;
-
                 if (!isSpirit)
                 {
                     NPC.damage = 15;
@@ -83,12 +71,22 @@ public class SpiritLeech : ModNPC
                 }
                 else
                 {
-                    NPC.Opacity = 0.25f;
+                    NPC.Opacity = 0.4f;
                     int index = NPC.whoAmI + 1;
-
-                    while (Main.npc[index].type == Type)
-                        Main.npc[index++].Opacity = 0.25f;
                 }
+
+                for (int i = 0; i < Max; ++i)
+                {
+                    int segmentType = i == Max - 1 ? 2 : 1;
+                    parent = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, Type, NPC.whoAmI, segmentType, parent);
+                    Main.npc[parent].realLife = NPC.whoAmI;
+                    Main.npc[parent].knockBackResist = 0f;
+                    Main.npc[parent].Opacity = NPC.Opacity;
+                    var spiritLeech = Main.npc[parent].ModNPC as SpiritLeech;
+                    spiritLeech.isSpirit = isSpirit;
+                }
+
+                Initialized = true;
             }
 
             if (!TouchedPlayer)
