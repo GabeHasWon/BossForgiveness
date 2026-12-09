@@ -138,6 +138,9 @@ internal class MoonlordBackground : ModSystem
 
     private static void DrawTarget(GraphicsDevice device, Effect effect, float str, EnlightenedMoonlordTarget target, Color color, float alphaMod)
     {
+        if (!target.IsReady)
+            return;
+
         effect.Parameters["noise"].SetValue(ModContent.Request<Texture2D>("BossForgiveness/Assets/Effects/CosmicNoise", AssetRequestMode.ImmediateLoad).Value);
         effect.Parameters["skyNoise"].SetValue(ModContent.Request<Texture2D>("BossForgiveness/Assets/Effects/Skynoise", AssetRequestMode.ImmediateLoad).Value);
 
