@@ -7,6 +7,7 @@ internal class PortalAccessSystem : ModSystem
 {
     public bool HasPortal = false;
 
+    public override void ClearWorld() => HasPortal = false;
     public override void SaveWorldData(TagCompound tag) => tag.Add("has", HasPortal);
     public override void LoadWorldData(TagCompound tag) => HasPortal = tag.GetBool("has");
 

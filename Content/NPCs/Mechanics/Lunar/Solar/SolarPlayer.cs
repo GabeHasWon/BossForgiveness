@@ -92,9 +92,7 @@ internal class SolarPlayer : ModPlayer
         }
 
         if (ParryCooldown == 0)
-        {
             SpawnShieldBreakEffects(8);
-        }
     }
 
     private void SpawnShieldBreakEffects(int count)
@@ -147,14 +145,10 @@ internal class SolarPlayer : ModPlayer
         }
         else
         {
-            if (npc.type == NPCID.LunarTowerSolar)
-                LunarPillarCommon.SpamFragments(npc.GetSource_Death(), npc.Hitbox, ItemID.FragmentSolar);
-
             npc.active = false;
             npc.netUpdate = true;
 
-            if (Main.netMode != NetmodeID.MultiplayerClient)
-                UpdateNearbySolarPillar(false);
+            UpdateNearbySolarPillar(false);
         }
     }
 
@@ -175,6 +169,7 @@ internal class SolarPlayer : ModPlayer
         }
 
         SolarPillarPacificationNPC pac = pillar.GetGlobalNPC<SolarPillarPacificationNPC>();
+        LunarPillarCommon.SpamFragments(pillar.GetSource_Death(), pillar.Hitbox, ItemID.FragmentSolar);
 
         if (notifyInvalid)
             pac.Invalid = true;

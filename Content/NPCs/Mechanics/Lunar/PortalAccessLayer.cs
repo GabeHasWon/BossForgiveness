@@ -8,6 +8,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
@@ -30,7 +31,9 @@ internal class PortalAccessLayer : ModSystem
         {
             layers.Insert(layer, new LegacyGameInterfaceLayer("Pacifist Route Pacification UI", () =>
             {
-                DrawPortal();
+                if (ModContent.GetInstance<PortalAccessSystem>().HasPortal)
+                    DrawPortal();
+
                 return true;
             }));
         }
@@ -54,7 +57,8 @@ internal class PortalAccessLayer : ModSystem
             Main.LocalPlayer.mouseInterface = true;
 
             ReLogic.Graphics.DynamicSpriteFont font = FontAssets.ItemStack.Value;
-            ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, "Flee", Main.MouseScreen + new Vector2(0, 30), Color.White, 0, Vector2.Zero, Vector2.One);
+            string flee = Language.GetTextValue("Mods.BossForgiveness.Flee");
+            ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, flee, Main.MouseScreen + new Vector2(0, 30), Color.White, 0, Vector2.Zero, Vector2.One);
 
             if (click)
             {

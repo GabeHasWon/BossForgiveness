@@ -65,6 +65,7 @@ internal class StardustPillarPlayer : ModPlayer
                 Dust.NewDustPerfect(pos, DustID.Wet, Main.rand.NextVector2Circular(6, 6), Scale: Main.rand.NextFloat(1, 3)).noGravity = true;
             }
 
+            LunarPillarCommon.SpamFragments(npc.GetSource_Death(), npc.Hitbox, ItemID.FragmentStardust);
             pac.won = true;
             npc.active = false;
             npc.netUpdate = true;

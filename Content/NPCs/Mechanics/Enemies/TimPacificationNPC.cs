@@ -129,9 +129,7 @@ internal class TimPacificationNPC : GlobalNPC
                 }
 
                 if (fieldActive && Collision.CheckAABBvLineCollision(plr.position, plr.Size, Projectile.Center + vel * 60, Tim.Center))
-                {
-                    plr.Hurt(PlayerDeathReason.ByCustomReason(Language.GetTextValue("Mods.BossForgiveness.TimLaserHurtReason")), 20, Projectile.Center.X > plr.Center.X ? -1 : 1);
-                }
+                    plr.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromKey("Mods.BossForgiveness.TimLaserHurtReason")), 20, Projectile.Center.X > plr.Center.X ? -1 : 1);
             }
         }
 

@@ -54,8 +54,14 @@ internal class NebulaLinkPlayer : ModPlayer
         if (_hasPillar.HasValue)
         {
             NPC pillar = Main.npc[_hasPillar.Value];
-            NebulaLinkNPC pillarLink = pillar.GetGlobalNPC<NebulaLinkNPC>();
-            pillarLink.pacTime += _connections.Count / 300f;
+
+            if (!pillar.active || pillar.type != NPCID.LunarTowerNebula || !pillar.TryGetGlobalNPC(out NebulaLinkNPC pillarLink))
+            {
+                ForceClear();
+                return;
+            }
+            
+            pillarLink.pacTime += _connections.Count / 25f;
 
             foreach (short connection in _connections)
             {
@@ -75,9 +81,7 @@ internal class NebulaLinkPlayer : ModPlayer
                 SpawnDust(Player);
         }
         else
-        {
             _timeLeft = 0;
-        }
 
         List<short> clearWho = [];
         bool abort = false;
@@ -86,12 +90,12 @@ internal class NebulaLinkPlayer : ModPlayer
         {
             NPC npc = Main.npc[who];
 
-            if (!npc.active || npc.life < npc.lifeMax)
+            if (npc.life < npc.lifeMax)
             {
                 abort = true;
                 break;
             }
-            else if (!npc.TryGetGlobalNPC<NebulaLinkNPC>(out _))
+            else if (!npc.active || !npc.TryGetGlobalNPC<NebulaLinkNPC>(out _))
                clearWho.Add(who);
         }
 
@@ -101,12 +105,15 @@ internal class NebulaLinkPlayer : ModPlayer
                 _connections.Remove(who);
         }
         else
-        {
-            if (Main.npc[_hasPillar.Value].TryGetGlobalNPC(out NebulaLinkNPC neb))
-                neb.invalid = true;
+            ForceClear();
+    }
 
-            ClearConnections();
-        }
+    private void ForceClear()
+    {
+        if (Main.npc[_hasPillar.Value].TryGetGlobalNPC(out NebulaLinkNPC neb))
+            neb.invalid = true;
+
+        ClearConnections();
     }
 
     internal static void SpawnDust(Entity entity)
@@ -117,13 +124,21 @@ internal class NebulaLinkPlayer : ModPlayer
 
     private void ClearConnections()
     {
-        Main.npc[_hasPillar.Value].GetGlobalNPC<NebulaLinkNPC>().linkedTo = null;
+        Unlink(_hasPillar.Value);
 
         foreach (short npc in _connections)
-            Main.npc[npc].GetGlobalNPC<NebulaLinkNPC>().linkedTo = null;
+            Unlink(npc);
 
         _connections.Clear();
         _hasPillar = null;
+    }
+
+    private static void Unlink(int index)
+    {
+        NPC npc = Main.npc[index];
+
+        if (npc.active && npc.TryGetGlobalNPC(out NebulaLinkNPC link))
+            link.linkedTo = null;
     }
 
     public override void UpdateEquips()

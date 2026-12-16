@@ -18,10 +18,7 @@ internal class LunarPillarCommon : ILoadable
         }
     }
 
-    void ILoadable.Load(Mod mod)
-    {
-        On_WorldGen.StartImpendingDoom += ReplaceImpendingDoom;
-    }
+    void ILoadable.Load(Mod mod) => On_WorldGen.StartImpendingDoom += ReplaceImpendingDoom;
 
     private void ReplaceImpendingDoom(On_WorldGen.orig_StartImpendingDoom orig, int countdownTime)
     {

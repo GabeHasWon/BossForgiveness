@@ -15,7 +15,7 @@ namespace BossForgiveness.Content.NPCs.Mechanics.Lunar.Nebula;
 internal class NebulaLinkNPC : GlobalNPC, ICustomBarNPC
 {
     public const int PILLAR_PAC_TIME = 60 * 30;
-    public const int NPC_PAC_TIME = 60 * 6;
+    public const int NPC_PAC_TIME = 60 * 10;
 
     public override bool InstancePerEntity => true;
 
@@ -91,6 +91,21 @@ internal class NebulaLinkNPC : GlobalNPC, ICustomBarNPC
     public override bool PreAI(NPC npc)
     {
         _timer++;
+
+        if (npc.type != NPCID.LunarTowerNebula)
+        {
+            if (pacTime > NPC_PAC_TIME)
+            {
+                npc.active = false;
+
+                for (int i = 0; i < 18; ++i)
+                {
+                    Vector2 pos = npc.Center + Main.rand.NextVector2Circular(npc.width / 2, npc.height / 2);
+                    Vector2 vel = npc.DirectionTo(Main.player[npc.target].Center).RotatedByRandom(0.05f) * Main.rand.NextFloat(2, 18f);
+                    Dust.NewDustPerfect(pos, DustID.PurpleTorch, vel, Scale: Main.rand.NextFloat(1.2f, 2.5f)).noGravity = true;
+                }
+            }
+        }
 
         if (npc.type == NPCID.NebulaHeadcrab)
         {

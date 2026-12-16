@@ -41,6 +41,7 @@ public class GolemPacificationNPC : GlobalNPC, ICustomBarNPC
             {
                 npc.damage = 0;
                 npc.velocity.Y += 0.2f;
+                npc.velocity.X *= 0.99f;
                 npc.rotation += npc.velocity.X * 0.02f;
                 npc.noTileCollide = false;
 
@@ -55,6 +56,8 @@ public class GolemPacificationNPC : GlobalNPC, ICustomBarNPC
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
 
                 npc.active = false;
+                npc.SetAllPlayerInteraction();
+                npc.NPCLoot();
                 npc.netUpdate = true;
 
                 for (int i = 0; i < 80; ++i)
