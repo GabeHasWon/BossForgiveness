@@ -4,6 +4,8 @@ v1.1 - Moon Lord
 - Added proper pacification tracker system
 - Added new subworld for Moon Lord's mechanics
 - Added a ton of decor content for the subworld
+- Three new music tracks by mxzie, with Music Display support
+- A small reward for pacifying the Moon Lord
 
 --- CHANGES / BUGFIXES ---
 - Improved a lot of the backend, minor optimizations
@@ -17,3 +19,4 @@ v1.1 - Moon Lord
 - Made all of the pacifiable enemies (Lost Girl, Mimic, Pinky, Rainbow Slime, Skeleton Miner and Tim) immune to hostile damage
 - Allowed the Soaring Insignia to grant infinite flight to the Eye of Cthulhu's flight
 - Massively boosted the defense of every pacified boss
+- ...and a lot more!

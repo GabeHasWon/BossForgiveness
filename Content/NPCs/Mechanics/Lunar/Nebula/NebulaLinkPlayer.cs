@@ -61,7 +61,7 @@ internal class NebulaLinkPlayer : ModPlayer
                 return;
             }
             
-            pillarLink.pacTime += _connections.Count / 25f;
+            pillarLink.pacTime += _connections.Count / 20f;
 
             foreach (short connection in _connections)
             {

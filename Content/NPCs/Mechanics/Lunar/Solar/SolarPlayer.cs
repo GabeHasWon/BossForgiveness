@@ -169,13 +169,13 @@ internal class SolarPlayer : ModPlayer
         }
 
         SolarPillarPacificationNPC pac = pillar.GetGlobalNPC<SolarPillarPacificationNPC>();
-        LunarPillarCommon.SpamFragments(pillar.GetSource_Death(), pillar.Hitbox, ItemID.FragmentSolar);
 
         if (notifyInvalid)
             pac.Invalid = true;
         else if (pac.Count++ > SolarPillarPacificationNPC.MaxPacification)
         {
             pillar.active = false;
+            LunarPillarCommon.SpamFragments(pillar.GetSource_Death(), pillar.Hitbox, ItemID.FragmentSolar);
             MoonLordPacificationTracker.LunarTowersPacified.Add(NPCID.LunarTowerSolar);
         }
 
