@@ -41,9 +41,7 @@ internal class LunarPillarCommon : ILoadable
 
     private void ReplaceImpendingDoom(On_WorldGen.orig_StartImpendingDoom orig, int countdownTime)
     {
-        Main.NewText("Count: " + MoonLordPacificationTracker.LunarTowersPacified.Count);
-
-        if (MoonLordPacificationTracker.LunarTowersPacified.Count == 4)
+        if (MoonLordPacificationTracker.LunarTowersPacified.Count >= 4)
         {
             NPC.LunarApocalypseIsUp = false;
             WorldGen.BroadcastText(NetworkText.FromKey("Mods.BossForgiveness.PortalAccess"), new Color(50, 255, 130));

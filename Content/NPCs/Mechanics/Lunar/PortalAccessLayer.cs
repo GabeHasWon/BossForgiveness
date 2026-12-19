@@ -35,17 +35,17 @@ internal class PortalAccessLayer : ModSystem
                     DrawPortal();
 
                 return true;
-            }));
+            }, InterfaceScaleType.UI));
         }
     }
 
     private static void DrawPortal()
     {
-        int x = 20;
-        int y = 270;
+        float x = 20;
+        float y = 270;
 
         bool click = Main.mouseLeft && !_lastMouse;
-        bool hover = new Rectangle(x, y, PortalTex.Width(), PortalTex.Height()).Contains(Main.MouseScreen.ToPoint());
+        bool hover = new Rectangle((int)x, (int)y, PortalTex.Width(), PortalTex.Height()).Contains(Main.MouseScreen.ToPoint());
         _lastMouse = Main.mouseLeft;
 
         Color baseColor = hover ? new Color(200, 200, 200) : Color.White;
