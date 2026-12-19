@@ -3,8 +3,8 @@ by GabeHasWon
 commissioned by sivaexo
 community ideas from Great Grand Stelleted 120-Cell, Ko, King of Fire105, and 001 on the Discord
 
-This mod allows you to spare/mercy some bosses, letting them live alongside you.
-Each boss has their own pacification requirements, most of which are not hitting the boss for a few minutes while managing to stay alive.
+This mod allows you to spare/mercy almost every boss, letting them live alongside you.
+Each boss has their own unique pacification mechanic, changing how the boss is approached alongside massively changing how it's "fought".
 Each boss has a unique effect or town pet version when pacified.
 
 Currently, the mod goes up to and includes all non-event bosses (including Moon Lord), all four Lunar Pillars, and a few rare enemies.

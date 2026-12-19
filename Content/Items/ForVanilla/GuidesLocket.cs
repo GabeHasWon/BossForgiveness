@@ -32,8 +32,8 @@ internal class GuidesLocket : ModItem
 
     public override bool? UseItem(Player player)
     {
-        //if (Main.hardMode)
-        //    return false;
+        if (Main.hardMode)
+            return false;
 
         if (NPC.AnyNPCs(NPCID.WallofFlesh) || !player.ZoneUnderworldHeight)
             return false;

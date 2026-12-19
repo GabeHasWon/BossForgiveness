@@ -41,8 +41,8 @@ internal class PortalAccessLayer : ModSystem
 
     private static void DrawPortal()
     {
-        float x = 20;
-        float y = 270;
+        const float x = 20;
+        const float y = 270;
 
         bool click = Main.mouseLeft && !_lastMouse;
         bool hover = new Rectangle((int)x, (int)y, PortalTex.Width(), PortalTex.Height()).Contains(Main.MouseScreen.ToPoint());

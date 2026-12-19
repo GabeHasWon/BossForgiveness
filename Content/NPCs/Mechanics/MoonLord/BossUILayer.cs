@@ -71,7 +71,7 @@ internal class BossUILayer : ModSystem
             {
                 DrawBossUI();
                 return true;
-            }));
+            }, InterfaceScaleType.UI));
         }
 
         if (mouse != -1)
@@ -85,7 +85,7 @@ internal class BossUILayer : ModSystem
                 Color color = HoverGood ? Color.Green : Color.White;
                 ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, HoverName, Main.MouseScreen + new Vector2(20, 0), color, 0f, Vector2.Zero, Vector2.One);
                 return true;
-            }));
+            }, InterfaceScaleType.UI));
         }
     }
 
@@ -93,6 +93,7 @@ internal class BossUILayer : ModSystem
     {
         int x = 20;
         int y = 270;
+
         Texture2D tex = BossUI.Value;
         var sorted = BossIDToLayerID.OrderBy(x => x.Value.Priority);
         HoverName = null;
