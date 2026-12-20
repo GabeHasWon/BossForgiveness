@@ -1,11 +1,8 @@
 ﻿using BossForgiveness.Content.NPCs.Mechanics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -37,6 +34,7 @@ public class KingSlimePacified : ModNPC
         NPC.homeless = true;
         NPC.scale = 1.1f;
         NPC.defense = 50;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

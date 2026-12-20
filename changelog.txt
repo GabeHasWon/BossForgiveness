@@ -1,4 +1,8 @@
-v1.1.0.1
-- Fixed some scaling issues with a few new UIs in the mod, making them accessible regardless of UI zoom or gameplay zoom
-- Capped Duke Fishron's True Truffle Treat chase speed to avoid situations where it becomes so quick it cannot actually touch the projectile
-- Improved the mod's description
+v1.1.0.2
+- Fixed some pacified NPCs not counting as town pets for housing; those NOT included (will stay as normal primary NPCs) are:
+	1. Lost Girl
+	2. Skeleton Miner
+	3. Tim
+	4. Empress of Light
+	5. Cultist
+	Hopefully, this change makes it more accomodating to pacify NPCs and not have to make a billion houses.

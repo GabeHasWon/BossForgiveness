@@ -31,6 +31,7 @@ public class GolemHeadPacified : ModNPC
         NPC.friendly = true;
         NPC.homeless = true;
         NPC.defense = 800;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

@@ -1,15 +1,12 @@
 ﻿using BossForgiveness.Content.Systems.PacifySystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
@@ -84,6 +81,7 @@ public class BoCPacified : ModNPC
         NPC.friendly = true;
         NPC.homeless = true;
         NPC.defense = 100;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

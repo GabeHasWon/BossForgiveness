@@ -1,12 +1,9 @@
 ﻿using BossForgiveness.Content.Items.ForVanilla;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -50,6 +47,7 @@ public class EyePacified : ModNPC
         NPC.netAlways = true;
         NPC.homeless = true;
         NPC.defense = 80;
+        NPC.housingCategory = 1;
 
         IsLassoed = false;
         RiderWhoAmI = -1;

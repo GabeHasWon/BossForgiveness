@@ -1,14 +1,11 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
@@ -43,6 +40,7 @@ public class PacifiedEoW : ModNPC, IAdditionalHoverboxes
         NPC.friendly = true;
         NPC.hide = false;
         NPC.homeless = true;
+        NPC.housingCategory = 1;
 
         NPC.lifeMax *= 5;
         NPC.defense = 80;
