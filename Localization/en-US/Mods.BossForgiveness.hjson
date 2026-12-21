@@ -26,6 +26,10 @@ Projectiles: {
 	SpikeAura.DisplayName: Spike Aura
 	StardustPortal.DisplayName: Stardust Portal
 	NebulaPortal.DisplayName: Nebula Portal
+	ShimmerPortal.DisplayName: Shimmer Portal
+	VolatileWatcherExplosion.DisplayName: Watcher Explosion
+	DelayedTileProj.DisplayName: Delayed Tile Proj
+	VoidPortal.DisplayName: Void Portal
 }
 
 TimLaserHurtReason: "{0} couldn't dodge the magic lasers."
@@ -53,3 +57,25 @@ VortexDeaths: {
 	1: "{0} couldn't handle the warping."
 	2: "{0}, {0}, and {0} lost themselves."
 }
+
+Generation: {
+	Basics: Generating basics
+	Wait: Shaping offburn
+}
+
+Buffs: {
+	SunburnDebuff: {
+		DisplayName: Sunburn
+		Description: You feel a fraction of the power of the sun
+	}
+}
+
+Biomes: {
+	MoonLordDomainBiome: {
+		DisplayName: Moon Lord Domain Biome
+		TownNPCDialogueName: the Moon Lord Domain Biome
+	}
+}
+
+PortalAccess: You feel something in your brain shift...
+Flee: Flee

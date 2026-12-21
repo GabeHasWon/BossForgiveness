@@ -1,14 +1,11 @@
 ﻿using BossForgiveness.Content.Items.ForVanilla;
-using BossForgiveness.Content.NPCs.Mechanics.Enemies;
 using System;
 using System.IO;
 using System.Linq;
-using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla.Enemies;
 
@@ -38,6 +35,8 @@ public class MimicPacified : ModNPC
         NPC.townNPC = true;
         NPC.friendly = true;
         NPC.homeless = true;
+        NPC.dontTakeDamageFromHostiles = true;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

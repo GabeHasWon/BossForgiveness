@@ -3,6 +3,7 @@ using BossForgiveness.Content.NPCs.Misc;
 using BossForgiveness.Content.NPCs.Vanilla;
 using BossForgiveness.Content.Systems.PacifySystem.BossBarEdits;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -24,7 +25,7 @@ internal class DukePacificationNPC : GlobalNPC, ICustomBarNPC
         if (omnileech > -1)
         {
             npc.localAI[3]++;
-            npc.velocity = npc.DirectionTo(Main.npc[omnileech].Center) * npc.localAI[3] * 0.2f;
+            npc.velocity = npc.DirectionTo(Main.npc[omnileech].Center) * MathF.Min(npc.localAI[3] * 0.2f, 12);
             npc.rotation = npc.velocity.ToRotation();
 
             if (npc.velocity.X < 0)

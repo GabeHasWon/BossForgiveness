@@ -1,11 +1,7 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using Terraria;
+﻿using System;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -33,6 +29,8 @@ public class DukePacified : ModNPC
         NPC.townNPC = true;
         NPC.friendly = true;
         NPC.homeless = true;
+        NPC.defense = 400;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;
@@ -80,6 +78,9 @@ public class DukePacified : ModNPC
                 }
                 else
                     NPC.velocity.Y -= 0.2f;
+
+                NPC.TargetClosest();
+                NPC.direction = NPC.spriteDirection = Math.Sign(NPC.Center.X - Main.player[NPC.target].Center.X);
 
                 NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.05f);
             }

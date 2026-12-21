@@ -1,2 +1,8 @@
-v1.0.3.10
-- Fixed issue where Plantera rendering would hang indefinitely, effectively breaking worlds
+v1.1.0.2
+- Fixed some pacified NPCs not counting as town pets for housing; those NOT included (will stay as normal primary NPCs) are:
+	1. Lost Girl
+	2. Skeleton Miner
+	3. Tim
+	4. Empress of Light
+	5. Cultist
+	Hopefully, this change makes it more accomodating to pacify NPCs and not have to make a billion houses.

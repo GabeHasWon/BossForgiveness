@@ -1,10 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using System.Security.Permissions;
-using Terraria;
-using Terraria.GameContent;
+﻿using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace BossForgiveness.Content.NPCs.Vanilla.Enemies;
@@ -36,6 +32,7 @@ public class SkeleMinerPacified : ModNPC
         NPC.friendly = true;
         NPC.netAlways = true;
         NPC.homeless = true;
+        NPC.dontTakeDamageFromHostiles = true;
 
         Music = -1;
         AnimationType = NPCID.Steampunker;

@@ -1,8 +1,6 @@
-﻿using Terraria;
-using Terraria.GameContent;
+﻿using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla.Enemies;
 
@@ -28,6 +26,8 @@ public class RainbowSlimePacified : ModNPC
         NPC.townNPC = true;
         NPC.friendly = true;
         NPC.homeless = true;
+        NPC.dontTakeDamageFromHostiles = true;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = NPCID.RainbowSlime;

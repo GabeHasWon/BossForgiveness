@@ -1,10 +1,7 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using Terraria;
+﻿using System;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -36,6 +33,8 @@ public class PacifiedQueenBee : ModNPC
         NPC.noTileCollide = true;
         NPC.netAlways = true;
         NPC.homeless = true;
+        NPC.defense = 180;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

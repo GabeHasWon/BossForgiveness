@@ -1,4 +1,5 @@
-﻿using BossForgiveness.Content.Systems.Syncing;
+﻿using BossForgiveness.Content.NPCs.Mechanics.MoonLord;
+using BossForgiveness.Content.Systems.Syncing;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -64,9 +65,12 @@ internal class StardustPillarPlayer : ModPlayer
                 Dust.NewDustPerfect(pos, DustID.Wet, Main.rand.NextVector2Circular(6, 6), Scale: Main.rand.NextFloat(1, 3)).noGravity = true;
             }
 
+            LunarPillarCommon.SpamFragments(npc.GetSource_Death(), npc.Hitbox, ItemID.FragmentStardust);
             pac.won = true;
             npc.active = false;
             npc.netUpdate = true;
+
+            MoonLordPacificationTracker.LunarTowersPacified.Add(NPCID.LunarTowerStardust);
 
             foreach (var other in Main.ActiveNPCs)
             {
@@ -83,8 +87,6 @@ internal class StardustPillarPlayer : ModPlayer
                     }
                 }
             }
-
-            Projectile.NewProjectile(npc.GetSource_Death(), npc.Center, Vector2.Zero, ModContent.ProjectileType<StardustPortal>(), 0, 0, Main.myPlayer);
         }
     }
 }

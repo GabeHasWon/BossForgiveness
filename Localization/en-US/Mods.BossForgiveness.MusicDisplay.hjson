@@ -1,0 +1,17 @@
+ModName: Pacifist Route
+ByMzxie: by Mzxie
+
+Stillness: {
+	DisplayName: Fading Memories (Stillness Theme)
+	Author: "{$ByMzxie}"
+}
+
+Ember: {
+	DisplayName: Embersong (Ember Theme)
+	Author: "{$ByMzxie}"
+}
+
+Offburn: {
+	DisplayName: Calm Before (Offburn Theme)
+	Author: "{$ByMzxie}"
+}

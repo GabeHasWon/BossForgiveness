@@ -1,13 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -59,6 +56,8 @@ public class SpazmatismPacified : ModNPC, IAdditionalHoverboxes
         NPC.noTileCollide = true;
         NPC.netAlways = true;
         NPC.homeless = true;
+        NPC.defense = 600;
+        NPC.housingCategory = 1;
 
         Music = -1;
         AnimationType = -1;

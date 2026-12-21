@@ -1,4 +1,5 @@
-﻿using BossForgiveness.Content.Systems.Syncing;
+﻿using BossForgiveness.Content.NPCs.Mechanics.MoonLord;
+using BossForgiveness.Content.Systems.Syncing;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -91,9 +92,7 @@ internal class SolarPlayer : ModPlayer
         }
 
         if (ParryCooldown == 0)
-        {
             SpawnShieldBreakEffects(8);
-        }
     }
 
     private void SpawnShieldBreakEffects(int count)
@@ -139,15 +138,17 @@ internal class SolarPlayer : ModPlayer
             Dust.NewDust(npc.position, npc.width, npc.height, type, npc.velocity.X * 0.33f, npc.velocity.Y * 0.33f - Main.rand.NextFloat(6, 9));
         }
 
-        if (Main.netMode == NetmodeID.MultiplayerClient && !fromNet)
-            new SyncSolarPacifyModule((byte)npc.whoAmI, false).Send(runLocally: false);
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            if (!fromNet)
+                new SyncSolarPacifyModule((byte)npc.whoAmI, false).Send(runLocally: false);
+        }
         else
         {
             npc.active = false;
             npc.netUpdate = true;
 
-            if (Main.netMode != NetmodeID.MultiplayerClient)
-                UpdateNearbySolarPillar(false);
+            UpdateNearbySolarPillar(false);
         }
     }
 
@@ -172,7 +173,11 @@ internal class SolarPlayer : ModPlayer
         if (notifyInvalid)
             pac.Invalid = true;
         else if (pac.Count++ > SolarPillarPacificationNPC.MaxPacification)
+        {
             pillar.active = false;
+            LunarPillarCommon.SpamFragments(pillar.GetSource_Death(), pillar.Hitbox, ItemID.FragmentSolar);
+            MoonLordPacificationTracker.LunarTowersPacified.Add(NPCID.LunarTowerSolar);
+        }
 
         pillar.netUpdate = true;
     }
@@ -212,13 +217,6 @@ public class SolarShieldLayer : PlayerDrawLayer
         float rotation = shieldInfo.Offset.X < 0 ? shieldInfo.Rotation + MathHelper.Pi : shieldInfo.Rotation;
         var data = new DrawData(Shield.Value, position, src, Color.White * opacity, shieldInfo.FlatState ? 0 : rotation, src.Size() / 2f, 1f, effect);
         drawInfo.DrawDataCache.Add(data);
-
-#if DEBUG
-        Rectangle hitbox = shieldInfo.GetHitbox(drawInfo.Center);
-        hitbox.X -= (int)Main.screenPosition.X;
-        hitbox.Y -= (int)Main.screenPosition.Y;
-        drawInfo.DrawDataCache.Add(new DrawData(TextureAssets.MagicPixel.Value, hitbox, Color.Red * 0.6f));
-#endif
     }
 
     private static Rectangle GetAngledShape(SolarPlayer.SolarShieldDrawInfo shieldInfo) => shieldInfo.MidFrame ? new(54, 0, 26, 38) : new(0, 0, 14, 38);

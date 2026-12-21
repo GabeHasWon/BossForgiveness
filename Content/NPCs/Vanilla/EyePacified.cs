@@ -1,12 +1,9 @@
 ﻿using BossForgiveness.Content.Items.ForVanilla;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace BossForgiveness.Content.NPCs.Vanilla;
 
@@ -49,6 +46,8 @@ public class EyePacified : ModNPC
         NPC.noTileCollide = false;
         NPC.netAlways = true;
         NPC.homeless = true;
+        NPC.defense = 80;
+        NPC.housingCategory = 1;
 
         IsLassoed = false;
         RiderWhoAmI = -1;
@@ -80,6 +79,10 @@ public class EyePacified : ModNPC
         {
             NPC.noTileCollide = false;
             flyTime--;
+
+            if (RiderWhoAmI != -1 && Main.player[RiderWhoAmI].empressBrooch)
+                flyTime++;
+
             return false;
         }
 

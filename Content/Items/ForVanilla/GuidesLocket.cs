@@ -1,15 +1,23 @@
 ﻿using BossForgiveness.Content.NPCs.Mechanics.WoF;
 using BossForgiveness.Content.Systems.Syncing;
-using Microsoft.Xna.Framework;
-using Terraria;
+using System.Collections.Generic;
 using Terraria.ID;
-using Terraria.ModLoader;
+using Terraria.Localization;
 
 namespace BossForgiveness.Content.Items.ForVanilla;
 
+#nullable enable
+
 internal class GuidesLocket : ModItem
 {
-    public override void SetStaticDefaults() => Item.ResearchUnlockCount = 0;
+    private static LocalizedText? HardmodeTooltip = null!;
+
+    public override void SetStaticDefaults()
+    {
+        Item.ResearchUnlockCount = 0;
+
+        HardmodeTooltip = this.GetLocalization("HardmodeTooltip");
+    }
 
     public override void SetDefaults()
     {
@@ -24,6 +32,9 @@ internal class GuidesLocket : ModItem
 
     public override bool? UseItem(Player player)
     {
+        if (Main.hardMode)
+            return false;
+
         if (NPC.AnyNPCs(NPCID.WallofFlesh) || !player.ZoneUnderworldHeight)
             return false;
 
@@ -55,4 +66,13 @@ internal class GuidesLocket : ModItem
     }
 
     public override void GrabRange(Player player, ref int grabRange) => grabRange += 400;
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips)
+    {
+        if (Main.hardMode)
+        {
+            tooltips.RemoveAll(x => x.Name.StartsWith("Tooltip"));
+            tooltips.Add(new TooltipLine(Mod, "Tooltip0", HardmodeTooltip!.Value));
+        }
+    }
 }

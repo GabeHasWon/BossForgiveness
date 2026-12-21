@@ -8,9 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="changelog.txt" />
-    <None Remove="Localization\en-US_Mods.BossForgiveness.Dialogue.hjson" />
-    <None Remove="Localization\en-US_Mods.BossForgiveness.Items.hjson" />
-    <None Remove="Localization\en-US_Mods.BossForgiveness.NPCs.hjson" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="NetEasy">
@@ -19,5 +16,11 @@
     <Reference Include="NPCUtils">
       <HintPath>lib\NPCUtils.dll</HintPath>
     </Reference>
+    <Reference Include="SubworldLibrary">
+      <HintPath>lib\SubworldLibrary.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Content\Tiles\Vanilla\MoonLord\CondolenceFlowers.cs" />
   </ItemGroup>
 </Project>
